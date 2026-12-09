@@ -16,7 +16,7 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
     if existing_user:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already registered")
     
-    new_user = User(email=user.email, hashed_password=get_password_hash(user_in.password))
+    new_user = User(email=user_in.email, hashed_password=get_password_hash(user_in.password))
     db.add(new_user)
     db.commit()
     db.refresh(new_user) #reloads the objects from db

@@ -11,7 +11,7 @@ class Application(Base):
     position = Column(String)
     date_applied = Column(Date)
     status = Column(String, nullable=False, default="applied")
-    incoming_phone = Column(String)
+    incoming_phone = Column(Datetime)
     incoming_interview = Column(DateTime)
     notes = Column(String)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)

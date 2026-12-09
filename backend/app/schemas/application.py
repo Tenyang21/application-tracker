@@ -11,7 +11,7 @@ class ApplicationCreate(BaseModel):
     position: str
     date_applied: Optional[date] = None
     status: Status = "applied"
-    incoming_phone: Optional[str] = None
+    incoming_phone: Optional[date] = None
     incoming_interview: Optional[date] = None
     notes: Optional[str] = None
 
@@ -20,7 +20,7 @@ class ApplicationUpdate(BaseModel):
     position: Optional[str] = None
     date_applied: Optional[date] = None
     status: Optional[str] = None
-    incoming_phone: Optional[str] = None
+    incoming_phone: Optional[date] = None
     incoming_interview: Optional[date] = None
     notes: Optional[str] = None
 
@@ -31,7 +31,7 @@ class ApplicationResponse(BaseModel):
     position: str
     date_applied: Optional[date] = None
     status: Status
-    incoming_phone: Optional[str] = None
+    incoming_phone: Optional[date] = None
     incoming_interview: Optional[date] = None
     notes: Optional[str] = None
     created_at: datetime
