@@ -18,3 +18,4 @@ node_modules/
 
 # old typescript backend (kept locally, not in the repo)
 backendTS/
+*:Zone.Identifier
