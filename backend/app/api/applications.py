@@ -12,7 +12,7 @@ def home(current_user = Depends(get_current_user)):
 
     applications = db.query(Application).filter(Application.user_id == user_id).all()
     total = len(applications)
-    replies = len(a for a in applications if a.statuses in ["phone_screen", "interviewing", "offer"])
+    replies = len(a for a in applications if a.statuses in ["interviewing", "offer"])
     rejections = len(a for a in applications if a.statuses == "rejected")
     return {
         "stats": {
@@ -58,11 +58,15 @@ def delete(id: int, current_user= Depends(get_current_user)):
     return {"message": "Application added successfully", "user": application.user_id}
 
 @router.get("api/sort")
-def sort(current_user = Depends(get_current_user)):
-    user_id = curent_user["user_id"]
-    db = curent_user["db"]
-    app = db.query(Application).filter(Application.user_id = user_id, Application.statuses != "rejected", Application.incoming_phone >= date.today(), or_(Application.incoming_phone >= date.today(), Application.incoming_interview >= date.today()))
+def sort(current_user = Depends(get_current_user), db: Session = Depends(get_db)):
+
+    app = db.query(Application).filter(Application.user_id = Application.user_id, Application.status != "rejected", Application.incoming_phone >= date.today(), or_(Application.incoming_phone >= date.today(), Application.incoming_interview >= date.today()))
     events = []
     for a in app:
-        events.append()
+        events.append(a.status)
+    events.sort(key=lambda x: x.incoming_phone)
+    events.sort(key=lambda x: x.incoming_interview)
+    return {
+        "events": events
+    }
 
