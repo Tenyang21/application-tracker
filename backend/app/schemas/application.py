@@ -34,3 +34,12 @@ class ApplicationResponse(BaseModel):
     incoming_interview: Optional[datetime] = None
     notes: Optional[str] = None
     created_at: datetime
+
+class Stats(BaseModel):
+    totalApplications: int
+    replyRate: int
+    rejections: int
+
+class HomeApplicationResponse(BaseModel):
+    applications: list[ApplicationResponse]
+    stats: Stats
